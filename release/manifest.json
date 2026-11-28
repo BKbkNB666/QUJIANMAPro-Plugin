@@ -1,0 +1,21 @@
+{
+  "name": "取件码面板",
+  "icon": "icon.png",
+  "version": "4.3.0",
+  "description": "此插件方便为取件码 Pro 提供快递平台凭证的传输。",
+  "author": "BK",
+  "website": "https://qjm.bksystem.xyz",
+  "entry": "pickup_sync.wasm",
+  "wasi_version": 3,
+  "api_level": 4,
+  "permissions": [
+    "ui",
+    "dialog",
+    "timer",
+    "network",
+    "browser",
+    "device",
+    "interconnect",
+    "http-server"
+  ]
+}
