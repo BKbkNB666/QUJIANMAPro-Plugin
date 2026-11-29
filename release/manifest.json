@@ -1,7 +1,7 @@
 {
   "name": "取件码面板",
   "icon": "icon.png",
-  "version": "4.3.0",
+  "version": "4.3.1",
   "description": "此插件方便为取件码 Pro 提供快递平台凭证的传输。",
   "author": "BK",
   "website": "https://qjm.bksystem.xyz",
@@ -16,6 +16,8 @@
     "browser",
     "device",
     "interconnect",
-    "http-server"
+    "http-server",
+    "os.device-id",
+    "account.profile"
   ]
 }
