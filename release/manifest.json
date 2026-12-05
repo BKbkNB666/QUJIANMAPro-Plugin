@@ -5,7 +5,7 @@
   "description": "此插件方便为取件码 Pro 提供快递平台凭证的传输。",
   "author": "BK",
   "website": "https://qjm.bksystem.xyz",
-  "entry": "pickup-sync-4.3.1.abp",
+  "entry": "pickup_sync.wasm",
   "wasi_version": 3,
   "api_level": 4,
   "permissions": [
