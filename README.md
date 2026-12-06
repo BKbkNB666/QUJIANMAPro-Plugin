@@ -3,10 +3,25 @@
 为「取件码 Pro」提供快递平台凭证传输的 AstroBox V2 插件。
 
 - 官网：https://qjm.bksystem.xyz
-- 版本：4.3.1
+- 版本：4.4.0
 - API Level：4
 - WASI Version：3
 - 权限：`ui` / `dialog` / `timer` / `network` / `browser` / `device` / `interconnect` / `http-server` / `os.device-id` / `account.profile`
+
+## v4.4.0 · 爱发电订单自动归户
+
+插件启动后读取宿主 `account.get_current()`：
+
+- `profile.id` → AstroBox UID（订阅绑定键）
+- `profile.bindings[afdian].id`（仅 `status=linked`）→ 爱发电 user_id
+
+这一对标识经 HMAC-SHA256 签名后上报 `POST /api/plugin/identity-link`
+（canonical：`astro_uid|afdian_uid|timestamp|nonce`，5 分钟时间窗 + nonce 防重放）。
+服务端据此把漏填 `custom_order_id=astro:<UID>` 的历史订单自动归户。
+宿主接口不返回任何凭据，上报内容只有账号标识。
+
+用户若在插件启动后才在 AstroBox 里绑定爱发电，可在插件「使用说明」页点
+「重新上报爱发电绑定」，无需重启。
 
 ## 仓库结构
 
@@ -16,7 +31,8 @@ release/
 ├── manifest.json              # 插件元数据
 ├── pickup_sync.wasm           # entry 指向的 wasm 产物
 ├── icon.png                   # icon 字段指向的图标
-└── pickup-sync-4.3.1.abp      # 可本地导入的完整插件包（非 entry）
+├── pickup-sync-4.4.0.abp      # 可本地导入的完整插件包（非 entry）
+└── pickup-sync-4.3.1.abp      # 上一版本，保留便于回滚
 ```
 
 `index.txt` 只有一行 `release`，指向本仓库的构建产物目录。官方插件源
@@ -27,6 +43,6 @@ release/
 
 ## 安装
 
-在 AstroBox「插件」页面导入 `release/pickup-sync-4.3.1.abp`（本地导入用），或等插件源生效后从插件市场搜索「取件码面板」。
+在 AstroBox「插件」页面导入 `release/pickup-sync-4.4.0.abp`（本地导入用），或等插件源生效后从插件市场搜索「取件码面板」。
 
 `.abp` 内已包含新 manifest：网站 `https://qjm.bksystem.xyz`，描述「此插件方便为取件码 Pro 提供快递平台凭证的传输。」
